@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ALGOPACK documentation</title>
+  </head>
+  <body>
+    <p>
+      Documentation has moved to
+      <a id="destination" href="https://algopack.moex.com/docs/api/">algopack.moex.com</a>.
+    </p>
+    <script>
+      const currentLocation = window.location;
+      let path = currentLocation.pathname;
+
+      const homepagePaths = [
+        "/", "/index.html", "/404.html", "/start", "/start/",
+        "/docs", "/docs/", "/api/rest", "/api/rest/",
+      ];
+
+      if (homepagePaths.includes(path)) {
+        path = "/docs/api/";
+      } else if (!path.startsWith("/docs/")) {
+        // Keep legacy links such as /modules/futoi working too.
+        path = "/docs" + path;
+      }
+
+      const destination = "https://algopack.moex.com" + path + currentLocation.search + currentLocation.hash;
+      document.getElementById("destination").href = destination;
+      currentLocation.replace(destination);
+    </script>
+  </body>
+</html>

@@ -13,45 +13,24 @@ on:
       - 'docusaurus.config.ts'
       - 'package*.json'
       - 'sidebars.ts'
+      - 'redirects/**'
       - '.github/workflows/**'
 
 jobs:
   build:
-    name: Build Docusaurus
+    name: Prepare redirects
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-      
-      - name: Set up Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
-      
-      - name: Render Quarto examples
-        run: quarto render
-        working-directory: examples
-      
-      - name: Install dependencies
-        run: npm ci
-      
-      - name: Clean API docs
-        run: npx docusaurus clean-api-docs algopack
-      
-      - name: Generate API docs
-        run: npx docusaurus gen-api-docs algopack
-      
-      - name: Build website
-        run: npm run build
+
+      # GitHub Pages serves 404.html for every deep link in this redirect-only site.
+      - name: Prepare redirect fallback
+        run: cp redirects/index.html redirects/404.html
       
       - name: Upload Build Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: build
+          path: redirects
 
   deploy:
     name: Deploy to GitHub Pages

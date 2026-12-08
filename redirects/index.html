@@ -8,7 +8,7 @@
   <body>
     <p>
       Documentation has moved to
-      <a id="destination" href="https://algopack.moex.com/docs/api/">algopack.moex.com</a>.
+      <a id="destination" href="https://algopack.moex.com/">algopack.moex.com</a>.
     </p>
     <script>
       const currentLocation = window.location;
@@ -16,10 +16,14 @@
 
       const homepagePaths = [
         "/", "/index.html", "/404.html", "/start", "/start/",
+      ];
+      const docsLandingPaths = [
         "/docs", "/docs/", "/api/rest", "/api/rest/",
       ];
 
       if (homepagePaths.includes(path)) {
+        path = "/";
+      } else if (docsLandingPaths.includes(path)) {
         path = "/docs/api/";
       } else if (!path.startsWith("/docs/")) {
         // Keep legacy links such as /modules/futoi working too.

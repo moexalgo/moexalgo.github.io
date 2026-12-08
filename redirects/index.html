@@ -16,15 +16,12 @@
 
       const homepagePaths = [
         "/", "/index.html", "/404.html", "/start", "/start/",
-      ];
-      const docsLandingPaths = [
-        "/docs", "/docs/", "/api/rest", "/api/rest/",
+        "/docs", "/docs/", "/docs/api", "/docs/api/",
+        "/api/rest", "/api/rest/",
       ];
 
       if (homepagePaths.includes(path)) {
         path = "/";
-      } else if (docsLandingPaths.includes(path)) {
-        path = "/docs/api/";
       } else if (!path.startsWith("/docs/")) {
         // Keep legacy links such as /modules/futoi working too.
         path = "/docs" + path;

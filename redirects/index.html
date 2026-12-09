@@ -8,7 +8,7 @@
   <body>
     <p>
       Documentation has moved to
-      <a id="destination" href="https://algopack.moex.com/">algopack.moex.com</a>.
+      <a id="destination" href="https://algopack.moex.com/?utm_source=moexalgo-github-io&amp;utm_medium=referral&amp;utm_campaign=algopack&amp;utm_content=documentation-redirect">algopack.moex.com</a>.
     </p>
     <script>
       const currentLocation = window.location;
@@ -27,9 +27,13 @@
         path = "/docs" + path;
       }
 
-      const destination = "https://algopack.moex.com" + path + currentLocation.search + currentLocation.hash;
-      document.getElementById("destination").href = destination;
-      currentLocation.replace(destination);
+      const destination = new URL("https://algopack.moex.com" + path + currentLocation.search + currentLocation.hash);
+      destination.searchParams.set("utm_source", "moexalgo-github-io");
+      destination.searchParams.set("utm_medium", "referral");
+      destination.searchParams.set("utm_campaign", "algopack");
+      destination.searchParams.set("utm_content", "documentation-redirect");
+      document.getElementById("destination").href = destination.href;
+      currentLocation.replace(destination.href);
     </script>
   </body>
 </html>
